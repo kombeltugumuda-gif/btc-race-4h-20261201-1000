@@ -27,7 +27,11 @@ const SYMBOL = 'CBBTC';
 const SLOW_SPAN = 48; // slow trend EMA, in bars
 const FAST_SPAN = 3; // satellite fast EMA
 const MID_SPAN = 8; // satellite slow EMA
-const TRAIL_BPS = 250; // core trailing stop, 2.5% below the peak since entry
+const TRAIL_BPS = 350; // core trailing stop, 3.5% below the peak since entry
+// (was 250: the 2.5% trail exited the full-size core on ordinary 1-minute
+// pullbacks, and every exit + re-entry is a ~26 bps round trip on ~$1,000.
+// 3.5% keeps the core in trends longer; dev max drawdown was only 3.45%,
+// far inside the 25% guardrail, so the extra give-back room is affordable.)
 const SAT_FRAC = 0.12; // satellite sleeve: 12% of equity either side of core
 const SAT_CAP_QUOTE = 120_000_000n; // satellite step cap: $120 in micro-USDC
 const MIN_NOTIONAL_QUOTE = 100_000_000n; // $100, the market's minimum
